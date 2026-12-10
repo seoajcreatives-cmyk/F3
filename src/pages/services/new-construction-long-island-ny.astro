@@ -1,0 +1,422 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import Reviews from '@components/Reviews.astro';
+import GoogleMap from '@components/GoogleMap.astro';
+import Icon from '@components/Icon.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../../public/media/webp/jpg/banner-siding.webp';
+import processImage from '../../../public/media/webp/jpg/banner-masonry.webp';
+import teamImage from '../../../public/media/webp/jpg/banner-power-wash.webp';
+import '../../styles/internal-services.css';
+import '../../styles/landings.css';
+import '../../styles/reviews.css';
+
+const site = 'https://f3constructionny.com';
+const canonical = `${site}/services/new-construction-long-island-ny/`;
+const title = 'New Construction Contractor in Long Island, NY | F3';
+const description = 'New construction contractor in Long Island, NY. Ground-up homes and structures built with clear planning and communication. Free on-site estimate.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const consultation = 'Schedule Your New Construction Consultation Today!';
+const mapsUrl = 'https://maps.app.goo.gl/2eKfjxsEj5Tint1S9';
+
+const faqs = [
+  {
+    q: 'How much does new construction cost?',
+    a: 'The cost depends on the size, design, materials and site conditions. Cost per square foot varies widely between projects. We prepare a written estimate after reviewing your plans and your lot, so you know what to expect.',
+  },
+  {
+    q: 'How long does it take to build a new home?',
+    a: 'The timeline depends on the size and complexity of the project, the scope of work and the weather. We share a schedule after reviewing your plans, and we keep you updated through every phase.',
+  },
+  {
+    q: 'Is it better to build new or add on to my current home?',
+    a: 'It depends on your goals, your lot and your budget. If your home is structurally sound and you need more space, a home addition can be the right choice. If the structure no longer meets your needs, new construction may make more sense. We review both options with you.',
+  },
+  {
+    q: 'Do I need plans or an architect before I contact you?',
+    a: 'Not necessarily. If you already have plans, we can review them. If you are still at the idea stage, we can discuss your goals and next steps during the consultation.',
+  },
+  {
+    q: 'What is the difference between a general contractor and a home builder?',
+    a: 'A general contractor manages the construction of your project and coordinates the trades. Many contractors, including F3 Construction, take on new construction as well as additions and renovations.',
+  },
+  {
+    q: 'How do I choose a new construction contractor?',
+    a: 'Check licenses and insurance, review past projects, compare written estimates, and confirm clear communication on timelines, scope and materials.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${canonical}#localbusiness`,
+  "name": "F3 Construction Corp",
+  "image": "https://f3constructionny.com/media/webp/png/logo.webp",
+  "url": canonical,
+  "telephone": "+1-631-278-8693",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "290 Earle St",
+    "addressLocality": "Central Islip",
+    "addressRegion": "NY",
+    "postalCode": "11722",
+    "addressCountry": "US"
+  },
+  "areaServed": { "@type": "Place", "name": "Long Island, NY" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://f3constructionny.com/#website",
+    "name": "F3 Construction Corp",
+    "url": "https://f3constructionny.com/"
+  },
+  makesOffer: {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: 'New Construction', description },
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${site}/services/` },
+    { '@type': 'ListItem', position: 3, name: 'New Construction', item: canonical },
+  ],
+};
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <Fragment slot="head">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <main>
+    <section class="banner-services">
+      <div class="reviews-hero-media">
+        <Image src={heroImage} alt="Exterior of a house with tall windows and exposed wood details" width={1920} height={1279} loading="eager" fetchpriority="high" />
+        <div class="reviews-hero-overlay"></div>
+      </div>
+      <div class="banner-container banner-split">
+        <div class="banner-left">
+          <h1>Expert New Construction Contractor in Long Island, NY</h1>
+          <div class="banner-cta">
+            <a href="tel:+16312788693" class="btn-banner"><span>Call Us Today</span></a>
+          </div>
+        </div>
+        <div class="banner-right">
+          <form id="contact_form_id" class="form-tag" method="post" novalidate data-base={base}>
+            <div class="request-ctn">
+              <div class="title">
+                <h2>CONNECT WITH US</h2>
+              </div>
+
+              <div class="form-ctn">
+                <input type="text" placeholder="Name" id="name" name="name" required />
+                <input type="text" placeholder="Last Name" id="lastName" name="lastName" required />
+                <input type="text" placeholder="Phone" id="phone" name="phone" required />
+                <input type="email" placeholder="Email" id="email" name="email" required />
+                <input type="text" placeholder="Message" id="message" name="message" required />
+                <!-- Campo Honeypot invisible para humanos (anti-spam) -->
+                <div style="display:none !important; visibility:hidden; opacity:0; position:absolute; left:-9999px;" aria-hidden="true">
+                  <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="privacy-row">
+                <input type="checkbox" id="acept" name="accept" required />
+                <label for="acept">
+                  I have read and accept the <a id="privacy" href={base + "privacy/"} target="_blank">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <!-- Cloudflare Turnstile -->
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGHol9Tz5f4Y1oZD" data-theme="light"></div>
+
+              <div class="submit-btn">
+                <button type="button" id="submit_button" class="btn-submit-gtm">SEND REQUEST</button>
+              </div>
+
+              <div class="notify_box">
+                <div class="loader" id="load_form" style="display:none; margin: 10px auto;"></div>
+                <div class="message_box" id="message_box"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <Breadcrumb />
+
+    <section class="info-services-section">
+      <h2>New Home Construction Services in Long Island</h2>
+      <p>Building from the ground up is a big step, and it should feel clear and controlled. At F3 Construction, we are the new construction contractor Long Island families call when they want one team that manages the project from the first plan to the final walkthrough.</p>
+      <p>Our team delivers new home construction and new construction of all types in Central Islip and across Long Island. Whether you have a lot ready to build or you are replacing an existing structure, we coordinate the foundation, framing, exterior and interior so every phase connects to the next.</p>
+    </section>
+
+    <section class="what-is-section">
+      <div class="title-section">
+        <h2>What Does New Construction Include?</h2>
+      </div>
+      <div class="text-section">
+        <p>New construction covers every stage of building a structure from scratch. Our services include:</p>
+        <ul>
+          <li><strong>Planning and budget:</strong> A clear scope and estimate before any work begins.</li>
+          <li><strong>Foundation and <a href="https://f3constructionny.com/services/masonry-contractors-long-island-ny/">masonry</a>:</strong> A solid base prepared for your structure.</li>
+          <li><strong>Framing:</strong> Walls and floors built to plan.</li>
+          <li><strong>Exterior:</strong> <a href="https://f3constructionny.com/services/siding-installation-long-island-ny/">Siding</a>, <a href="https://f3constructionny.com/services/replacement-windows-long-island-ny/">windows</a> and doors.</li>
+          <li><strong>Interior:</strong> Drywall, flooring, tile, <a href="https://f3constructionny.com/services/trim-carpentry-services-long-island-ny/">trim carpentry</a> and painting, plus <a href="https://f3constructionny.com/services/kitchen-remodeling-long-island-ny/">kitchens</a> and <a href="https://f3constructionny.com/services/bathroom-renovation-long-island-ny/">bathrooms</a>.</li>
+          <li><strong>Trade coordination:</strong> One point of contact for the different phases of the build.</li>
+        </ul>
+        <p>As a trusted contractor, we align every detail with your vision and your budget, while building a property made to last.</p>
+      </div>
+    </section>
+
+    <section class="service-img-section">
+      <h2>Our New Construction Process in Long Island, NY</h2>
+      <p>At F3 Construction, we keep new construction organized and transparent:</p>
+      <Image src={processImage} alt="Worker laying bricks along a wall" width={1920} height={929} loading="lazy" />
+      <div class="list">
+        <ul>
+          <li>
+            <strong>1. Consultation, Plans &amp; Budget:</strong><br />
+            <span>We review your lot, plans and goals, and define the scope and budget.</span>
+          </li>
+          <li>
+            <strong>2. Site Preparation &amp; Scheduling:</strong><br />
+            <span>We prepare the site and coordinate the workers and trades for each phase.</span>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <strong>3. Construction in Phases:</strong><br />
+            <span>We build in order: foundation, framing, exterior and interior finishes.</span>
+          </li>
+          <li>
+            <strong>4. Final Walkthrough:</strong><br />
+            <span>We review quality, safety and every detail with you before handing over the project.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="table-services">
+        <div class="table-box">
+          <h3>Is New Construction Right for You?</h3>
+          <ul>
+            <li>You own a lot and want to build on it.</li>
+            <li>You want to replace an outdated or damaged structure.</li>
+            <li>Your current home no longer fits your needs.</li>
+            <li>You want a layout designed around your plans.</li>
+            <li>You prefer one team managing the whole build.</li>
+          </ul>
+        </div>
+        <div class="table-box">
+          <h3>What We Build</h3>
+          <ul>
+            <li>Custom homes on your lot.</li>
+            <li>New construction of all types, from the ground up.</li>
+            <li><a href="https://f3constructionny.com/services/garage-builder-long-island-ny/">Garages</a> and outdoor structures.</li>
+            <li>Porches, <a href="https://f3constructionny.com/services/portico-contractor-long-island-ny/">porticos</a> and <a href="https://f3constructionny.com/services/deck-builders-long-island-ny/">decks</a>.</li>
+            <li>Complete exterior and interior finishes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="services-container">
+        <div class="service-item">
+          <div class="service-text">
+            <h2>Why Choose F3 Construction for New Construction in Central Islip?</h2>
+            <p>With over 20 years of experience, F3 Construction is a trusted choice in Long Island for new construction and property additions. We are fully licensed and insured, we communicate clearly at every stage, and we stand behind the quality of our work. Our dedication to integrity, quality and customer satisfaction means every project is completed with absolute precision.</p>
+          </div>
+          <div class="service-media right">
+            <Image src={teamImage} alt="Worker on a ladder next to the exterior of a house" width={1920} height={1277} loading="lazy" />
+          </div>
+        </div>
+        <p>Already own a home? Explore our home additions and framing services for projects that expand what you have.</p>
+      </div>
+    </section>
+
+    <section class="testimonial-section">
+      <h2>Testimonials</h2>
+      <p>See what homeowners say about their projects with F3 Construction:</p>
+      <Reviews />
+    </section>
+
+    <section class="info-services-section">
+      <h2>Where We Work</h2>
+      <p>From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
+    </section>
+
+    <section class="find-us-section">
+      <div class="box-map">
+        <div class="info-map">
+          <h2>How to Find Us</h2>
+          <p>{consultation}</p>
+          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
+          <p>{consultation}</p>
+          <a href={base + 'contact/'}>Contact Us Now</a>
+        </div>
+        <GoogleMap />
+      </div>
+    </section>
+
+    <section class="faqs-section">
+      <div class="title-faqs">
+        <h2><Icon name="circle-question" /> Frequently Asked Questions</h2>
+      </div>
+      <div class="items-faqs">
+        <ol>
+          {faqs.map(({ q, a }) => (
+            <li><h3><strong>{q}</strong><br /><span>{a}</span></h3></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", function() {
+    const submitBtn = document.getElementById("submit_button");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", sendmail);
+    }
+    const form = document.getElementById("contact_form_id");
+    if (form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        sendmail(e);
+      });
+    }
+
+    const pricingPill = document.querySelector(".hero-pricing-pill");
+    if (pricingPill) {
+      pricingPill.addEventListener("click", function(e) {
+        const target = document.getElementById("pricing-box");
+        if (target) {
+          e.preventDefault();
+          const header = document.querySelector("header");
+          const headerHeight = header ? header.offsetHeight : 140;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 25);
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+  });
+
+  function sendmail(event) {
+    if (event) event.preventDefault();
+    
+    const aceptCheck = document.getElementById("acept");
+    if (aceptCheck && !aceptCheck.checked) {
+      alert("Please accept the Privacy Policy.");
+      return false;
+    }
+    
+    var turnstileResponse = typeof turnstile !== "undefined" ? turnstile.getResponse() : (typeof grecaptcha !== "undefined" ? grecaptcha.getResponse() : "");
+    if (!turnstileResponse) {
+      alert("Please complete the security check.");
+      return false;
+    }
+
+    const submitBtn = document.getElementById("submit_button");
+    const loaderEl = document.getElementById("load_form");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING...";
+    }
+    if (loaderEl) {
+      loaderEl.style.display = "block";
+    }
+
+    const nameVal = document.getElementById("name")?.value || "";
+    const lastNameVal = document.getElementById("lastName")?.value || "";
+    const phoneVal = document.getElementById("phone")?.value || "";
+    const emailVal = document.getElementById("email")?.value || "";
+    const messageVal = document.getElementById("message")?.value || "";
+    const honeypotVal = document.getElementById("company_website")?.value || "";
+
+    var formData = {
+      name: nameVal,
+      lastName: lastNameVal,
+      phone: phoneVal,
+      email: emailVal,
+      message: messageVal,
+      company_website: honeypotVal,
+      "cf-turnstile-response": turnstileResponse,
+      "g-recaptcha-response": turnstileResponse
+    };
+
+    // Envío principal al script PHP ubicado en la ruta absoluta
+    const contactForm = document.getElementById("contact_form_id");
+    var base = contactForm ? (contactForm.getAttribute("data-base") || "/") : "/";
+    
+    var urlParams = new URLSearchParams(formData);
+
+    fetch(base + "sendmail/send_contact.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: urlParams
+    })
+    .then(response => response.text())
+    .then(result => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+
+      try {
+        var res = JSON.parse(result);
+        if (res.success) {
+          if (contactForm) {
+            contactForm.reset();
+          }
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+          window.location.href = base + "thank-you/";
+        } else {
+          alert(res.message || "Error");
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+        }
+      } catch (e) {
+        alert("Sent, but check server response.");
+      }
+    })
+    .catch(err => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+      alert("An error occurred during submission.");
+    });
+  }
+</script>
