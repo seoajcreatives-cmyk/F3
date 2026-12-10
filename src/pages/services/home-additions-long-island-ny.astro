@@ -1,0 +1,432 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import Reviews from '@components/Reviews.astro';
+import GoogleMap from '@components/GoogleMap.astro';
+import Icon from '@components/Icon.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../../public/media/webp/jpg/banner.webp';
+import processImage from '../../../public/media/webp/jpg/Fondo-services.webp';
+import teamImage from '../../../public/media/webp/jpg/banner-about.webp';
+import '../../styles/internal-services.css';
+import '../../styles/landings.css';
+import '../../styles/reviews.css';
+
+const site = 'https://f3constructionny.com';
+const canonical = `${site}/services/home-additions-long-island-ny/`;
+const title = 'Home Addition Contractor in Long Island, NY | F3';
+const description = 'Home addition contractor in Long Island, NY. Room additions, second-story additions, bump-outs and dormers. Request a free on-site estimate.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const consultation = 'Schedule Your Home Addition Consultation Today!';
+const mapsUrl = 'https://maps.app.goo.gl/2eKfjxsEj5Tint1S9';
+
+const faqs = [
+  {
+    q: 'What is the difference between a home extension and a home addition?',
+    a: 'They mean the same thing. "Home extension" is the term used in many countries, while in the United States the project is usually called a home addition. Either way, it is new living space built onto your existing home.',
+  },
+  {
+    q: 'How much does a home addition cost?',
+    a: 'The cost depends on the size, the type of addition, the structure and the finishes you choose. A ground-level room addition, a second-story addition and a dormer each have a different scope. We provide a written estimate after visiting your home, so there are no surprises.',
+  },
+  {
+    q: 'Is a second-story addition or a ground-level addition better?',
+    a: 'It depends on your lot, your budget and your goals. A second-story addition keeps your yard intact, while a ground-level addition may be simpler if your lot has room. We review both options with you during the estimate.',
+  },
+  {
+    q: 'What is a dormer and when do I need one?',
+    a: 'A dormer projects out from a sloped roof to add headroom and light. It is a good solution for attics and upper floors that feel cramped, and it can add usable space without building out.',
+  },
+  {
+    q: 'Do I need permits for a home addition on Long Island?',
+    a: 'Most additions require permits, and the requirements vary by town and by project. F3 Construction does not process permits, so we recommend checking with your local building department. We review the scope of your addition with you during the estimate so you can plan ahead.',
+  },
+  {
+    q: 'How do I choose a home addition contractor?',
+    a: 'Check licenses and insurance, review past projects, compare detailed written estimates, and make sure the contractor communicates clearly about timelines, scope and materials.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${canonical}#localbusiness`,
+  "name": "F3 Construction Corp",
+  "image": "https://f3constructionny.com/media/webp/png/logo.webp",
+  "url": canonical,
+  "telephone": "+1-631-278-8693",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "290 Earle St",
+    "addressLocality": "Central Islip",
+    "addressRegion": "NY",
+    "postalCode": "11722",
+    "addressCountry": "US"
+  },
+  "areaServed": { "@type": "Place", "name": "Long Island, NY" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://f3constructionny.com/#website",
+    "name": "F3 Construction Corp",
+    "url": "https://f3constructionny.com/"
+  },
+  makesOffer: {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: 'Home Additions', description },
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${site}/services/` },
+    { '@type': 'ListItem', position: 3, name: 'Home Additions', item: canonical },
+  ],
+};
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <Fragment slot="head">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <main>
+    <section class="banner-services">
+      <div class="reviews-hero-media">
+        <Image src={heroImage} alt="House exterior with a white porch and stairs" width={1920} height={1080} loading="eager" fetchpriority="high" />
+        <div class="reviews-hero-overlay"></div>
+      </div>
+      <div class="banner-container banner-split">
+        <div class="banner-left">
+          <h1>Expert Home Addition Contractor in Long Island, NY</h1>
+          <div class="banner-cta">
+            <a href="tel:+16312788693" class="btn-banner"><span>Call Us Today</span></a>
+          </div>
+        </div>
+        <div class="banner-right">
+          <form id="contact_form_id" class="form-tag" method="post" novalidate data-base={base}>
+            <div class="request-ctn">
+              <div class="title">
+                <h2>CONNECT WITH US</h2>
+              </div>
+
+              <div class="form-ctn">
+                <input type="text" placeholder="Name" id="name" name="name" required />
+                <input type="text" placeholder="Last Name" id="lastName" name="lastName" required />
+                <input type="text" placeholder="Phone" id="phone" name="phone" required />
+                <input type="email" placeholder="Email" id="email" name="email" required />
+                <input type="text" placeholder="Message" id="message" name="message" required />
+                <!-- Campo Honeypot invisible para humanos (anti-spam) -->
+                <div style="display:none !important; visibility:hidden; opacity:0; position:absolute; left:-9999px;" aria-hidden="true">
+                  <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="privacy-row">
+                <input type="checkbox" id="acept" name="accept" required />
+                <label for="acept">
+                  I have read and accept the <a id="privacy" href={base + "privacy/"} target="_blank">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <!-- Cloudflare Turnstile -->
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGHol9Tz5f4Y1oZD" data-theme="light"></div>
+
+              <div class="submit-btn">
+                <button type="button" id="submit_button" class="btn-submit-gtm">SEND REQUEST</button>
+              </div>
+
+              <div class="notify_box">
+                <div class="loader" id="load_form" style="display:none; margin: 10px auto;"></div>
+                <div class="message_box" id="message_box"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <Breadcrumb />
+
+    <section class="info-services-section">
+      <h2>Home Additions Built Around the Way You Live</h2>
+      <p>Is your home too small for your family, or does it simply no longer fit your needs? At F3 Construction, we are the home addition contractor Long Island homeowners call when moving is not the answer. A well-planned addition gives you the space you need while keeping the home and the neighborhood you already love.</p>
+      <p>Our team delivers complete home additions in Central Islip and across Long Island: room additions, second-story additions, bump-out additions and dormer additions. From the first measurement to the final walkthrough, we manage the work so the new space looks and feels like it was always part of your home.</p>
+    </section>
+
+    <section class="what-is-section">
+      <div class="title-section">
+        <h2>What Does a Home Addition Include?</h2>
+      </div>
+      <div class="text-section">
+        <p>A home addition is far more than adding walls. It means extending your home's structure and finishes so that everything works together. Our services include:</p>
+        <ul>
+          <li><strong>Planning and layout:</strong> Practical designs that make the new space flow with your existing rooms.</li>
+          <li><strong>Structure and framing:</strong> Foundation work and framing built to carry the new load.</li>
+          <li><strong>Exterior integration:</strong> <a href="https://f3constructionny.com/services/siding-installation-long-island-ny/">Siding</a>, <a href="https://f3constructionny.com/services/replacement-windows-long-island-ny/">windows</a> and doors that match the rest of your home.</li>
+          <li><strong>Interior finishes:</strong> Drywall, flooring, <a href="https://f3constructionny.com/services/trim-carpentry-services-long-island-ny/">trim</a> and painting finished to the same standard as the original house.</li>
+          <li><strong>Clear budgeting:</strong> A written scope and estimate so you know what to expect before work begins.</li>
+        </ul>
+        <p>As an experienced home addition builder, we align every detail with your vision, your budget and the character of your property.</p>
+      </div>
+    </section>
+
+    <section class="service-img-section">
+      <h2>Types of Home Additions We Build</h2>
+      <div class="table-services">
+        <div class="table-box">
+          <h3>When Should You Consider a Home Addition?</h3>
+          <ul>
+            <li>You need more bedrooms, a family room or a home office.</li>
+            <li>Your family is growing, or relatives are moving in.</li>
+            <li>You love your neighborhood but have outgrown the layout.</li>
+            <li>You want to add value to your property.</li>
+            <li>You want to avoid the cost and hassle of moving.</li>
+          </ul>
+        </div>
+        <div class="table-box">
+          <h3>Popular Home Addition Options</h3>
+          <ul>
+            <li>Room additions at ground level.</li>
+            <li>Second-story and partial second-story additions.</li>
+            <li>Bump-out additions for kitchens, dining areas and bedrooms.</li>
+            <li>Dormer additions for more headroom and light.</li>
+            <li>Custom additions matched to your existing home.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-services-section">
+      <h2>Dormer Additions: More Space Without Expanding Your Footprint</h2>
+      <p>A dormer is a structure that projects from a sloped roof to create extra headroom, floor area and natural light. It is a smart option when you want to make better use of an attic or second floor without building out over the yard.</p>
+      <p>We build dormer additions in the styles that suit your roofline, including shed and gable dormers, and we match the siding and windows to the rest of the house. Wondering which style fits your home? We will review your roof and recommend the best approach during your free on-site estimate.</p>
+      <p>Our framing contractor team builds the structure for dormers and second-story additions.</p>
+    </section>
+
+    <section class="service-img-section">
+      <h2>Our Home Addition Process in Long Island, NY</h2>
+      <p>At F3 Construction, we offer a clear and collaborative experience from start to finish:</p>
+      <Image src={processImage} alt="Workers handling materials outside a house" width={1920} height={821} loading="lazy" />
+      <div class="list">
+        <ul>
+          <li>
+            <strong>1. Consultation &amp; Design:</strong><br />
+            <span>We visit your home, discuss your goals, layout and budget, and define the scope of the addition.</span>
+          </li>
+          <li>
+            <strong>2. Planning &amp; Scheduling:</strong><br />
+            <span>We prepare the plan, materials and schedule, and coordinate the workers and trades your project needs.</span>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <strong>3. Construction:</strong><br />
+            <span>Our licensed team handles foundation, framing, exterior and interior finishes in the right order.</span>
+          </li>
+          <li>
+            <strong>4. Final Walkthrough:</strong><br />
+            <span>We review quality, safety and every detail with you, and close the project only when you are satisfied.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="services-container">
+        <div class="service-item">
+          <div class="service-text">
+            <h2>Why Choose F3 Construction for Home Additions in Central Islip?</h2>
+            <p>With over 20 years of experience, F3 Construction is a trusted choice in Long Island for home additions and exterior and interior upgrades. We are fully licensed and insured, we communicate clearly at every stage, and we stand behind the quality of our work. Our dedication to integrity, quality and customer satisfaction means every project is completed with absolute precision.</p>
+          </div>
+          <div class="service-media right">
+            <Image src={teamImage} alt="People wearing high-visibility vests with their hands together" width={1068} height={798} loading="lazy" />
+          </div>
+        </div>
+        <p>Planning a brand-new build instead? See our new construction services.</p>
+      </div>
+    </section>
+
+    <section class="testimonial-section">
+      <h2>Testimonials</h2>
+      <p>See what homeowners say about their home additions and renovations with F3 Construction:</p>
+      <Reviews />
+    </section>
+
+    <section class="info-services-section">
+      <h2>Where We Work</h2>
+      <p>From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
+    </section>
+
+    <section class="find-us-section">
+      <div class="box-map">
+        <div class="info-map">
+          <h2>How to Find Us</h2>
+          <p>{consultation}</p>
+          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
+          <p>{consultation}</p>
+          <a href={base + 'contact/'}>Contact Us Now</a>
+        </div>
+        <GoogleMap />
+      </div>
+    </section>
+
+    <section class="faqs-section">
+      <div class="title-faqs">
+        <h2><Icon name="circle-question" /> Frequently Asked Questions</h2>
+      </div>
+      <div class="items-faqs">
+        <ol>
+          {faqs.map(({ q, a }) => (
+            <li><h3><strong>{q}</strong><br /><span>{a}</span></h3></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", function() {
+    const submitBtn = document.getElementById("submit_button");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", sendmail);
+    }
+    const form = document.getElementById("contact_form_id");
+    if (form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        sendmail(e);
+      });
+    }
+
+    const pricingPill = document.querySelector(".hero-pricing-pill");
+    if (pricingPill) {
+      pricingPill.addEventListener("click", function(e) {
+        const target = document.getElementById("pricing-box");
+        if (target) {
+          e.preventDefault();
+          const header = document.querySelector("header");
+          const headerHeight = header ? header.offsetHeight : 140;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 25);
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+  });
+
+  function sendmail(event) {
+    if (event) event.preventDefault();
+    
+    const aceptCheck = document.getElementById("acept");
+    if (aceptCheck && !aceptCheck.checked) {
+      alert("Please accept the Privacy Policy.");
+      return false;
+    }
+    
+    var turnstileResponse = typeof turnstile !== "undefined" ? turnstile.getResponse() : (typeof grecaptcha !== "undefined" ? grecaptcha.getResponse() : "");
+    if (!turnstileResponse) {
+      alert("Please complete the security check.");
+      return false;
+    }
+
+    const submitBtn = document.getElementById("submit_button");
+    const loaderEl = document.getElementById("load_form");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING...";
+    }
+    if (loaderEl) {
+      loaderEl.style.display = "block";
+    }
+
+    const nameVal = document.getElementById("name")?.value || "";
+    const lastNameVal = document.getElementById("lastName")?.value || "";
+    const phoneVal = document.getElementById("phone")?.value || "";
+    const emailVal = document.getElementById("email")?.value || "";
+    const messageVal = document.getElementById("message")?.value || "";
+    const honeypotVal = document.getElementById("company_website")?.value || "";
+
+    var formData = {
+      name: nameVal,
+      lastName: lastNameVal,
+      phone: phoneVal,
+      email: emailVal,
+      message: messageVal,
+      company_website: honeypotVal,
+      "cf-turnstile-response": turnstileResponse,
+      "g-recaptcha-response": turnstileResponse
+    };
+
+    // Envío principal al script PHP ubicado en la ruta absoluta
+    const contactForm = document.getElementById("contact_form_id");
+    var base = contactForm ? (contactForm.getAttribute("data-base") || "/") : "/";
+    
+    var urlParams = new URLSearchParams(formData);
+
+    fetch(base + "sendmail/send_contact.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: urlParams
+    })
+    .then(response => response.text())
+    .then(result => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+
+      try {
+        var res = JSON.parse(result);
+        if (res.success) {
+          if (contactForm) {
+            contactForm.reset();
+          }
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+          window.location.href = base + "thank-you/";
+        } else {
+          alert(res.message || "Error");
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+        }
+      } catch (e) {
+        alert("Sent, but check server response.");
+      }
+    })
+    .catch(err => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+      alert("An error occurred during submission.");
+    });
+  }
+</script>
