@@ -1,0 +1,431 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import Reviews from '@components/Reviews.astro';
+import GoogleMap from '@components/GoogleMap.astro';
+import Icon from '@components/Icon.astro';
+import { Image } from 'astro:assets';
+import heroImage from '../../../public/media/webp/jpg/banner-deck.webp';
+import processImage from '../../../public/media/webp/jpg/fondo-locations.webp';
+import teamImage from '../../../public/media/jpg/290-earle.jpg';
+import '../../styles/internal-services.css';
+import '../../styles/landings.css';
+import '../../styles/reviews.css';
+
+const site = 'https://f3constructionny.com';
+const canonical = `${site}/services/framing-contractor-long-island-ny/`;
+const title = 'Framing Contractor in Long Island, NY | F3 Construction';
+const description = 'Framing contractor in Long Island, NY. Wood and steel framing for additions, renovations and new construction. Request a free estimate.';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const consultation = 'Schedule Your Framing Consultation Today!';
+const mapsUrl = 'https://maps.app.goo.gl/2eKfjxsEj5Tint1S9';
+
+const faqs = [
+  {
+    q: 'What does a framing contractor do?',
+    a: 'A framing contractor builds the structural skeleton of a building: walls, floors and openings. The frame supports everything that comes after, from siding and windows to drywall and finishes.',
+  },
+  {
+    q: 'How much does framing cost?',
+    a: 'Framing cost depends on the size and complexity of the structure, the materials and the amount of labor involved. We give a written estimate after reviewing your plans and visiting the site.',
+  },
+  {
+    q: 'What is the difference between wood framing and steel framing?',
+    a: 'Wood framing is the most common choice in residential construction and is easy to adapt. Steel offers different strength and durability characteristics and is used in specific cases. We work with both and help you choose based on the structure and budget.',
+  },
+  {
+    q: 'Do I need a framing contractor or a general contractor?',
+    a: 'A framing contractor focuses on the structure, and we take on framing as a stand-alone service. If your project also includes siding, windows, interior finishes and more, F3 Construction can coordinate those phases too. Contact us and we will tell you what fits your project.',
+  },
+  {
+    q: 'How long does framing take?',
+    a: 'It depends on the size of the structure and the weather. A small dormer is much faster than a full second story or a new house. We give you a schedule after reviewing the plans.',
+  },
+  {
+    q: 'Do I need permits and inspections for framing?',
+    a: 'Structural work usually requires permits and inspections, and the requirements vary by town and by project. F3 Construction does not process permits, so we recommend checking with your local building department. We review the scope with you during the estimate so you can plan ahead.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': `${canonical}#localbusiness`,
+  "name": "F3 Construction Corp",
+  "image": "https://f3constructionny.com/media/webp/png/logo.webp",
+  "url": canonical,
+  "telephone": "+1-631-278-8693",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "290 Earle St",
+    "addressLocality": "Central Islip",
+    "addressRegion": "NY",
+    "postalCode": "11722",
+    "addressCountry": "US"
+  },
+  "areaServed": { "@type": "Place", "name": "Long Island, NY" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://f3constructionny.com/#website",
+    "name": "F3 Construction Corp",
+    "url": "https://f3constructionny.com/"
+  },
+  makesOffer: {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: 'Framing Contractor', description },
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${canonical}#faq`,
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: `${site}/services/` },
+    { '@type': 'ListItem', position: 3, name: 'Framing Contractor', item: canonical },
+  ],
+};
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <Fragment slot="head">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <main>
+    <section class="banner-services">
+      <div class="reviews-hero-media">
+        <Image src={heroImage} alt="Sunlight across exposed wooden joists" width={1920} height={1279} loading="eager" fetchpriority="high" />
+        <div class="reviews-hero-overlay"></div>
+      </div>
+      <div class="banner-container banner-split">
+        <div class="banner-left">
+          <h1>Expert Framing Contractor in Long Island, NY</h1>
+          <div class="banner-cta">
+            <a href="tel:+16312788693" class="btn-banner"><span>Call Us Today</span></a>
+          </div>
+        </div>
+        <div class="banner-right">
+          <form id="contact_form_id" class="form-tag" method="post" novalidate data-base={base}>
+            <div class="request-ctn">
+              <div class="title">
+                <h2>CONNECT WITH US</h2>
+              </div>
+
+              <div class="form-ctn">
+                <input type="text" placeholder="Name" id="name" name="name" required />
+                <input type="text" placeholder="Last Name" id="lastName" name="lastName" required />
+                <input type="text" placeholder="Phone" id="phone" name="phone" required />
+                <input type="email" placeholder="Email" id="email" name="email" required />
+                <input type="text" placeholder="Message" id="message" name="message" required />
+                <!-- Campo Honeypot invisible para humanos (anti-spam) -->
+                <div style="display:none !important; visibility:hidden; opacity:0; position:absolute; left:-9999px;" aria-hidden="true">
+                  <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="privacy-row">
+                <input type="checkbox" id="acept" name="accept" required />
+                <label for="acept">
+                  I have read and accept the <a id="privacy" href={base + "privacy/"} target="_blank">Privacy Policy</a>.
+                </label>
+              </div>
+
+              <!-- Cloudflare Turnstile -->
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGHol9Tz5f4Y1oZD" data-theme="light"></div>
+
+              <div class="submit-btn">
+                <button type="button" id="submit_button" class="btn-submit-gtm">SEND REQUEST</button>
+              </div>
+
+              <div class="notify_box">
+                <div class="loader" id="load_form" style="display:none; margin: 10px auto;"></div>
+                <div class="message_box" id="message_box"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <Breadcrumb />
+
+    <section class="info-services-section">
+      <h2>Framing Services for Homes and Additions in Long Island</h2>
+      <p>Every strong building starts with a strong frame. At F3 Construction, we are the framing contractor Long Island homeowners and builders rely on for accurate, solid structures that keep the rest of the project on track.</p>
+      <p>Our team provides wood framing and steel framing for house framing, home additions, dormers, second stories and new construction. We work from the plans, measure carefully and build a frame that is square, level and ready for the next trade.</p>
+      <p>Need framing only? We take on framing as a stand-alone service for homeowners and for other builders, so you can hire us for the structure without committing to a full build.</p>
+    </section>
+
+    <section class="what-is-section">
+      <div class="title-section">
+        <h2>What Does Framing Include?</h2>
+      </div>
+      <div class="text-section">
+        <p>Framing is the skeleton of your building. It carries the loads and defines the rooms. Our framing services include:</p>
+        <ul>
+          <li><strong>Wall framing:</strong> Exterior and interior walls, with openings sized for doors and windows.</li>
+          <li><strong>Floor framing:</strong> Joists, beams and subfloor systems built to the plan.</li>
+          <li><strong>Dormer and second-story framing:</strong> Structural framing for dormers and upper-floor additions.</li>
+          <li><strong>Headers and structural openings:</strong> Properly sized supports where walls are opened or modified.</li>
+          <li><strong>Sheathing:</strong> Closing in the structure so exterior work can begin.</li>
+        </ul>
+        <p>Because we also handle siding, windows, doors and <a href="https://f3constructionny.com/services/trim-carpentry-services-long-island-ny/">finish carpentry</a>, we make sure the frame is built with the finished project in mind.</p>
+      </div>
+    </section>
+
+    <section class="info-services-section">
+      <h2>Wood and Steel Framing</h2>
+      <p>We work with both wood and steel. Wood framing is the standard for most residential structures and gives you flexibility for changes and finishes. Steel framing offers different strength and durability characteristics and suits specific structural needs. We review the plans, the structure and your budget and recommend the right material before any work begins.</p>
+    </section>
+
+    <section class="service-img-section">
+      <h2>Our Framing Process in Long Island, NY</h2>
+      <p>At F3 Construction, we keep framing clear, organized and on schedule:</p>
+      <Image src={processImage} alt="Two people reviewing plans in an unfinished room" width={1920} height={1280} loading="lazy" />
+      <div class="list">
+        <ul>
+          <li>
+            <strong>1. Plan Review &amp; Measurements:</strong><br />
+            <span>We review the plans and verify dimensions on site.</span>
+          </li>
+          <li>
+            <strong>2. Material Planning &amp; Scheduling:</strong><br />
+            <span>We order the right materials and schedule the work around the rest of the project.</span>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            <strong>3. Framing:</strong><br />
+            <span>Our licensed team builds walls and floors to plan, checking level and square throughout.</span>
+          </li>
+          <li>
+            <strong>4. Final Walkthrough:</strong><br />
+            <span>We review the structure with you before the next trade moves in.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="table-services">
+        <div class="table-box">
+          <h3>When Do You Need a Framing Contractor?</h3>
+          <ul>
+            <li>You are building a home addition or a second story.</li>
+            <li>You are adding a dormer for more headroom.</li>
+            <li>You are starting new construction.</li>
+            <li>You are opening or relocating walls in a renovation.</li>
+            <li>You are finishing a basement and need new walls framed.</li>
+          </ul>
+        </div>
+        <div class="table-box">
+          <h3>Projects We Frame</h3>
+          <ul>
+            <li>Home additions and second-story additions.</li>
+            <li>Dormers and second-story structures.</li>
+            <li>New homes and ground-up structures.</li>
+            <li>Garages, porches and porticos.</li>
+            <li><a href="https://f3constructionny.com/services/basement-solutions-long-island-ny/">Basement walls</a> and interior partitions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section">
+      <div class="services-container">
+        <div class="service-item">
+          <div class="service-text">
+            <h2>Why Choose F3 Construction as Your Framing Company in Long Island?</h2>
+            <p>With over 20 years of experience, F3 Construction is a trusted choice in Long Island for framing and structural work. We are fully licensed and insured, we communicate clearly at every stage, and we stand behind the quality of our work. Our dedication to integrity, quality and customer satisfaction means every project is completed with absolute precision.</p>
+          </div>
+          <div class="service-media right">
+            <Image src={teamImage} alt="Two people in high-visibility vests and hard hats reviewing plans outdoors" width={1600} height={1067} loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-services-section">
+      <h2 lang="es">Contratistas de Framing en Long Island, NY</h2>
+      <p lang="es">Nuestro equipo bilingüe (inglés y español) realiza trabajos de framing en madera y acero para casas, ampliaciones y construcción nueva en Long Island. Solicite hoy su estimado gratuito.</p>
+    </section>
+
+    <section class="testimonial-section">
+      <h2>Testimonials</h2>
+      <p>See what homeowners say about working with F3 Construction:</p>
+      <Reviews />
+    </section>
+
+    <section class="info-services-section">
+      <h2>Where We Work</h2>
+      <p>From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
+    </section>
+
+    <section class="find-us-section">
+      <div class="box-map">
+        <div class="info-map">
+          <h2>How to Find Us</h2>
+          <p>{consultation}</p>
+          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
+          <p>{consultation}</p>
+          <a href={base + 'contact/'}>Contact Us Now</a>
+        </div>
+        <GoogleMap />
+      </div>
+    </section>
+
+    <section class="faqs-section">
+      <div class="title-faqs">
+        <h2><Icon name="circle-question" /> Frequently Asked Questions</h2>
+      </div>
+      <div class="items-faqs">
+        <ol>
+          {faqs.map(({ q, a }) => (
+            <li><h3><strong>{q}</strong><br /><span>{a}</span></h3></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", function() {
+    const submitBtn = document.getElementById("submit_button");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", sendmail);
+    }
+    const form = document.getElementById("contact_form_id");
+    if (form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        sendmail(e);
+      });
+    }
+
+    const pricingPill = document.querySelector(".hero-pricing-pill");
+    if (pricingPill) {
+      pricingPill.addEventListener("click", function(e) {
+        const target = document.getElementById("pricing-box");
+        if (target) {
+          e.preventDefault();
+          const header = document.querySelector("header");
+          const headerHeight = header ? header.offsetHeight : 140;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 25);
+          window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth"
+          });
+        }
+      });
+    }
+  });
+
+  function sendmail(event) {
+    if (event) event.preventDefault();
+    
+    const aceptCheck = document.getElementById("acept");
+    if (aceptCheck && !aceptCheck.checked) {
+      alert("Please accept the Privacy Policy.");
+      return false;
+    }
+    
+    var turnstileResponse = typeof turnstile !== "undefined" ? turnstile.getResponse() : (typeof grecaptcha !== "undefined" ? grecaptcha.getResponse() : "");
+    if (!turnstileResponse) {
+      alert("Please complete the security check.");
+      return false;
+    }
+
+    const submitBtn = document.getElementById("submit_button");
+    const loaderEl = document.getElementById("load_form");
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING...";
+    }
+    if (loaderEl) {
+      loaderEl.style.display = "block";
+    }
+
+    const nameVal = document.getElementById("name")?.value || "";
+    const lastNameVal = document.getElementById("lastName")?.value || "";
+    const phoneVal = document.getElementById("phone")?.value || "";
+    const emailVal = document.getElementById("email")?.value || "";
+    const messageVal = document.getElementById("message")?.value || "";
+    const honeypotVal = document.getElementById("company_website")?.value || "";
+
+    var formData = {
+      name: nameVal,
+      lastName: lastNameVal,
+      phone: phoneVal,
+      email: emailVal,
+      message: messageVal,
+      company_website: honeypotVal,
+      "cf-turnstile-response": turnstileResponse,
+      "g-recaptcha-response": turnstileResponse
+    };
+
+    // Envío principal al script PHP ubicado en la ruta absoluta
+    const contactForm = document.getElementById("contact_form_id");
+    var base = contactForm ? (contactForm.getAttribute("data-base") || "/") : "/";
+    
+    var urlParams = new URLSearchParams(formData);
+
+    fetch(base + "sendmail/send_contact.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: urlParams
+    })
+    .then(response => response.text())
+    .then(result => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+
+      try {
+        var res = JSON.parse(result);
+        if (res.success) {
+          if (contactForm) {
+            contactForm.reset();
+          }
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+          window.location.href = base + "thank-you/";
+        } else {
+          alert(res.message || "Error");
+          if (typeof turnstile !== 'undefined') {
+            turnstile.reset();
+          }
+        }
+      } catch (e) {
+        alert("Sent, but check server response.");
+      }
+    })
+    .catch(err => {
+      if (loaderEl) loaderEl.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SEND REQUEST";
+      }
+      alert("An error occurred during submission.");
+    });
+  }
+</script>
