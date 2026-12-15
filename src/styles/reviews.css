@@ -247,6 +247,10 @@
   color: #333;
   margin: 0;
   flex: 1 0 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
 
 .rv-link {
