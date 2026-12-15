@@ -17,9 +17,13 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
 
-<!-- Swiper Container -->
-<div class="swiper review-slider">
-  <div class="swiper-wrapper">
+<!-- Review carousel -->
+<div class="review-carousel" role="region" aria-label="Customer reviews">
+  <button class="review-carousel-button review-carousel-prev" type="button" aria-label="Previous reviews">
+    <span aria-hidden="true">‹</span>
+  </button>
+  <div class="swiper review-slider">
+    <div class="swiper-wrapper">
     <!-- Review 1 -->
     <div class="swiper-slide review-card">
       <div class="review-header">
@@ -199,54 +203,20 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       </p>
       <a href="https://share.google/sIlpOYOPpPDtXBy5y" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
     </div>
+    </div>
   </div>
-
-  <div class="swiper-pagination"></div>
+  <button class="review-carousel-button review-carousel-next" type="button" aria-label="Next reviews">
+    <span aria-hidden="true">›</span>
+  </button>
+  <div class="swiper-pagination" aria-label="Choose a review page"></div>
 </div>
 
 <script>
-  const loadAndInitSwiper = () => {
-    Promise.all([
-      import('https://cdn.jsdelivr.net/npm/swiper@11/swiper.min.mjs'),
-      import('https://cdn.jsdelivr.net/npm/swiper@11/modules/autoplay.min.mjs'),
-      import('https://cdn.jsdelivr.net/npm/swiper@11/modules/pagination.min.mjs')
-    ]).then(([{ default: Swiper }, { default: Autoplay }, { default: Pagination }]) => {
-      const sliderEl = document.querySelector(".review-slider");
-      if (sliderEl) {
-        new Swiper(".review-slider", {
-          modules: [Autoplay, Pagination],
-          slidesPerView: 1,
-          spaceBetween: 20,
-          loop: true,
-          autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-          },
-          pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-          },
-          breakpoints: {
-            768: {
-              slidesPerView: 1,
-            },
-          },
-        });
-      }
-    });
-  };
-
-  const deferInit = () => {
+  import('../scripts/review-carousel.js').then(({ initReviewCarousels }) => {
     if (window.requestIdleCallback) {
-      window.requestIdleCallback(loadAndInitSwiper);
+      window.requestIdleCallback(initReviewCarousels);
     } else {
-      setTimeout(loadAndInitSwiper, 50);
+      setTimeout(initReviewCarousels, 50);
     }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', deferInit);
-  } else {
-    deferInit();
-  }
+  });
 </script>
