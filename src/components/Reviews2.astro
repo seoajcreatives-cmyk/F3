@@ -4,15 +4,20 @@ import '../styles/review.css';
 import '../styles/review2.css';
 import '../styles/internal-services.css';
 import Icon from './Icon.astro';
+import GoogleLogo from './GoogleLogo.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
 
-<!-- Swiper Container -->
-<div class="swiper review-slider2">
-  <div class="swiper-wrapper">
+<!-- Review carousel -->
+<div class="review-carousel" role="region" aria-label="More customer reviews">
+  <button class="review-carousel-button review-carousel-prev" type="button" aria-label="Previous reviews">
+    <span aria-hidden="true">‹</span>
+  </button>
+  <div class="swiper review-slider2">
+    <div class="swiper-wrapper">
     <!-- Review 8 -->
     <div class="swiper-slide review-card">
       <div class="review-header">
@@ -35,7 +40,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         The staff was incredibly attentive and helped me find exactly what I needed. Their attention to details 
         made the whole process smooth and stress free. I will definitely be back and recommend them to all my friends. Services Home renovations
       </p>
-      <a href="https://maps.app.goo.gl/AjKKPtq26tpNSJgB7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+      <div class="review-footer">
+        <a href="https://maps.app.goo.gl/AjKKPtq26tpNSJgB7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+        <GoogleLogo />
+      </div>
     </div>
 
     <!-- Review 9 -->
@@ -59,7 +67,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="review-text">
         The best construction company out there. Highly reliable and reasonable!
       </p>
-      <a href="https://maps.app.goo.gl/4BNFcbrQuZg6tYm78" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+      <div class="review-footer">
+        <a href="https://maps.app.goo.gl/4BNFcbrQuZg6tYm78" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+        <GoogleLogo />
+      </div>
     </div>
 
     <!-- Review 10 -->
@@ -83,7 +94,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="review-text">
         I have used F3 for my bathroom, kitchen, and now my living room and bedroom. Orman and his team have consistently done excellent work. He cares about his clients and his craft. I am very pleased with the results of my renovations. Services Home renovations, Remodelling!
       </p>
-      <a href="https://maps.app.goo.gl/DuBrAb4bFJjgUZTA7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+      <div class="review-footer">
+        <a href="https://maps.app.goo.gl/DuBrAb4bFJjgUZTA7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+        <GoogleLogo />
+      </div>
     </div>
 
     <!-- Review 11 -->
@@ -107,7 +121,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="review-text">
         From initial consultation to the final walkthrough, the entire team was professional, friendly, respectful of our home and incredibly skilled. Olman gave recommendations along the way that brought our deck project to a perfect outcome. Craftsmanship is outstanding- every detail superb, our finished project looks amazing. They completed the project ahead of schedule and even power washed the entire area and left it better than they found it.
       </p>
-      <a href="https://maps.app.goo.gl/NS9tmVzCvTmkegSQ6" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+      <div class="review-footer">
+        <a href="https://maps.app.goo.gl/NS9tmVzCvTmkegSQ6" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+        <GoogleLogo />
+      </div>
     </div>
 
     <!-- Review 12 -->
@@ -131,56 +148,25 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p class="review-text">
         My husband and I Have been renovating our home on and off for years. We are very familiar with contractors and working with different types of projects and companies. I have to say that we have had the best experience with F3 construction. We had received Different estimates from various companies and they were the most economical. At first, we were hesitant because you get what you pay for, but they were fantastic. They cleaned up after themselves and did the work during the time frame stated. More importantly, the quality of the work was very, very good.
       </p>
-      <a href="https://maps.app.goo.gl/jj5kZaNZj69xAvqw7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+      <div class="review-footer">
+        <a href="https://maps.app.goo.gl/jj5kZaNZj69xAvqw7" class="review-link" target="_blank" rel="noopener noreferrer">Read More</a>
+        <GoogleLogo />
+      </div>
+    </div>
     </div>
   </div>
-
-  <div class="swiper-pagination"></div>
+  <button class="review-carousel-button review-carousel-next" type="button" aria-label="Next reviews">
+    <span aria-hidden="true">›</span>
+  </button>
+  <div class="swiper-pagination" aria-label="Choose a review page"></div>
 </div>
 
 <script>
-  const loadAndInitSwiper2 = () => {
-    Promise.all([
-      import('https://cdn.jsdelivr.net/npm/swiper@11/swiper.min.mjs'),
-      import('https://cdn.jsdelivr.net/npm/swiper@11/modules/autoplay.min.mjs'),
-      import('https://cdn.jsdelivr.net/npm/swiper@11/modules/pagination.min.mjs')
-    ]).then(([{ default: Swiper }, { default: Autoplay }, { default: Pagination }]) => {
-      const sliderEl = document.querySelector(".review-slider2");
-      if (sliderEl) {
-        new Swiper(".review-slider2", {
-          modules: [Autoplay, Pagination],
-          slidesPerView: 1,
-          spaceBetween: 20,
-          loop: true,
-          autoplay: {
-            delay: 33000,
-            disableOnInteraction: false,
-          },
-          pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-          },
-          breakpoints: {
-            768: {
-              slidesPerView: 1,
-            },
-          },
-        });
-      }
-    });
-  };
-
-  const deferInit2 = () => {
+  import('../scripts/review-carousel.js').then(({ initReviewCarousels }) => {
     if (window.requestIdleCallback) {
-      window.requestIdleCallback(loadAndInitSwiper2);
+      window.requestIdleCallback(initReviewCarousels);
     } else {
-      setTimeout(loadAndInitSwiper2, 50);
+      setTimeout(initReviewCarousels, 50);
     }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', deferInit2);
-  } else {
-    deferInit2();
-  }
+  });
 </script>

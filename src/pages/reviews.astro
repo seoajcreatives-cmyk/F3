@@ -4,7 +4,9 @@ import Breadcrumb from '@components/Breadcrumb.astro';
 import { Image } from 'astro:assets';
 import GoogleMap from '@components/GoogleMap.astro';
 import Icon from '@components/Icon.astro';
+import GoogleLogo from '@components/GoogleLogo.astro';
 import '../styles/reviews.css';
+import '../styles/review.css';
 
 // Metadatos
 const metaTitle = "F3 Construction Reviews | Trusted Contractor Long Island NY";
@@ -140,6 +142,8 @@ const businessSchema = {
 <BaseLayout title={metaTitle} description={metaDescription} canonical={canonical}>
   <Fragment slot="head">
     <meta name="keywords" content={keywords} />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" /></noscript>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(businessSchema)} />
   </Fragment>
@@ -198,21 +202,35 @@ const businessSchema = {
     <!-- RESEÑAS REALES -->
     <section class="reviews-quotes">
       <h2>What Our Clients Actually Wrote</h2>
-      <div class="review-grid">
-        {reviews.map((r) => (
-          <article class="rv-card">
-            <div class="rv-head">
-              <Image class="rv-avatar" src={r.avatar} alt={`Review by ${r.name}`} width={56} height={56} loading="lazy" />
-              <div>
-                <h3 class="rv-name">{r.name}</h3>
-                <span class="stars" aria-label="5 out of 5 stars"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span>
-                <p class="rv-meta">{r.time} · Google</p>
-              </div>
-            </div>
-            <p class="rv-text">{r.text}</p>
-            <a class="rv-link" href={r.url} target="_blank" rel="noopener noreferrer">Read on Google</a>
-          </article>
-        ))}
+      <div class="review-quotes-carousel" role="region" aria-label="Google customer reviews">
+        <button class="review-carousel-button review-carousel-prev" type="button" aria-label="Previous reviews">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="swiper review-quotes-slider">
+          <div class="swiper-wrapper">
+            {reviews.map((r) => (
+              <article class="swiper-slide rv-card">
+                <div class="rv-head">
+                  <Image class="rv-avatar" src={r.avatar} alt={`Review by ${r.name}`} width={56} height={56} loading="lazy" />
+                  <div>
+                    <h3 class="rv-name">{r.name}</h3>
+                    <span class="stars" aria-label="5 out of 5 stars"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></span>
+                    <p class="rv-meta">{r.time} · Google</p>
+                  </div>
+                </div>
+                <p class="rv-text">{r.text}</p>
+                <div class="rv-footer">
+                  <a class="rv-link" href={r.url} target="_blank" rel="noopener noreferrer">Read on Google</a>
+                  <GoogleLogo />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <button class="review-carousel-button review-carousel-next" type="button" aria-label="Next reviews">
+          <span aria-hidden="true">›</span>
+        </button>
+        <div class="swiper-pagination" aria-label="Choose a review page"></div>
       </div>
     </section>
 
@@ -333,3 +351,9 @@ const businessSchema = {
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  import('../scripts/review-carousel.js').then(({ initReviewCarousels }) => {
+    initReviewCarousels();
+  });
+</script>
