@@ -253,8 +253,16 @@
   overflow: hidden;
 }
 
+.rv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+}
+
 .rv-link {
-  align-self: flex-start;
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--red);

@@ -4,6 +4,7 @@ import Breadcrumb from '@components/Breadcrumb.astro';
 import { Image } from 'astro:assets';
 import GoogleMap from '@components/GoogleMap.astro';
 import Icon from '@components/Icon.astro';
+import GoogleLogo from '@components/GoogleLogo.astro';
 import '../styles/reviews.css';
 import '../styles/review.css';
 
@@ -218,7 +219,10 @@ const businessSchema = {
                   </div>
                 </div>
                 <p class="rv-text">{r.text}</p>
-                <a class="rv-link" href={r.url} target="_blank" rel="noopener noreferrer">Read on Google</a>
+                <div class="rv-footer">
+                  <a class="rv-link" href={r.url} target="_blank" rel="noopener noreferrer">Read on Google</a>
+                  <GoogleLogo />
+                </div>
               </article>
             ))}
           </div>

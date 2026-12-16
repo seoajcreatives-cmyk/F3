@@ -98,6 +98,15 @@
     overflow: hidden;
 }
 
+.review-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+}
+
 .review-link {
     background: white;
     width: fit-content;
@@ -111,7 +120,11 @@
     justify-content: center;
     align-items: center;
     color: var(--red);
-    margin-top: auto;
+}
+
+.review-google-logo {
+    flex-shrink: 0;
+    display: block;
 }
 
 .review-link:hover {
