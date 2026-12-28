@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import Reviews from '@components/Reviews.astro';
-import GoogleMap from '@components/GoogleMap.astro';
+import ServiceMapSection from '@components/ServiceMapSection.astro';
 import Icon from '@components/Icon.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../../public/media/webp/jpg/banner.webp';
@@ -255,12 +255,28 @@ const breadcrumbSchema = {
           <div class="service-text">
             <h2>Why Choose F3 Construction for Home Additions in Central Islip?</h2>
             <p>With over 20 years of experience, F3 Construction is a trusted choice in Long Island for home additions and exterior and interior upgrades. We are fully licensed and insured, we communicate clearly at every stage, and we stand behind the quality of our work. Our dedication to integrity, quality and customer satisfaction means every project is completed with absolute precision.</p>
+            <p>Planning a brand-new build instead? See our new construction services.</p>
           </div>
           <div class="service-media right">
             <Image src={teamImage} alt="People wearing high-visibility vests with their hands together" width={1068} height={798} loading="lazy" />
           </div>
         </div>
-        <p>Planning a brand-new build instead? See our new construction services.</p>
+      </div>
+    </section>
+
+    <section class="what-is-section">
+      <div class="title-section">
+        <h2>What Affects the Cost of a Home Addition?</h2>
+      </div>
+      <div class="text-section">
+        <p>Every addition is different, so the price depends on your project. These are the main factors:</p>
+        <ul>
+          <li><strong>Type of addition:</strong> a ground-level room addition, a second-story addition and a dormer each have a different scope.</li>
+          <li><strong>Size:</strong> how much new space you are adding.</li>
+          <li><strong>Structure:</strong> the foundation and framing work needed to carry the new load.</li>
+          <li><strong>Finishes:</strong> the materials and details you choose.</li>
+        </ul>
+        <p>We provide a written estimate after visiting your home. <a href={base + 'contact/'}>Request your free estimate</a>.</p>
       </div>
     </section>
 
@@ -270,23 +286,7 @@ const breadcrumbSchema = {
       <Reviews />
     </section>
 
-    <section class="info-services-section">
-      <h2>Where We Work</h2>
-      <p>From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
-    </section>
-
-    <section class="find-us-section">
-      <div class="box-map">
-        <div class="info-map">
-          <h2>How to Find Us</h2>
-          <p>{consultation}</p>
-          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
-          <p>{consultation}</p>
-          <a href={base + 'contact/'}>Contact Us Now</a>
-        </div>
-        <GoogleMap />
-      </div>
-    </section>
+    <ServiceMapSection base={base} />
 
     <section class="faqs-section">
       <div class="title-faqs">

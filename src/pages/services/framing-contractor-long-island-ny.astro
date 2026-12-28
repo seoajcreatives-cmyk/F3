@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import Reviews from '@components/Reviews.astro';
-import GoogleMap from '@components/GoogleMap.astro';
+import ServiceMapSection from '@components/ServiceMapSection.astro';
 import Icon from '@components/Icon.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../../public/media/webp/jpg/banner-deck.webp';
@@ -269,23 +269,7 @@ const breadcrumbSchema = {
       <Reviews />
     </section>
 
-    <section class="info-services-section">
-      <h2>Where We Work</h2>
-      <p>From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
-    </section>
-
-    <section class="find-us-section">
-      <div class="box-map">
-        <div class="info-map">
-          <h2>How to Find Us</h2>
-          <p>{consultation}</p>
-          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
-          <p>{consultation}</p>
-          <a href={base + 'contact/'}>Contact Us Now</a>
-        </div>
-        <GoogleMap />
-      </div>
-    </section>
+    <ServiceMapSection base={base} />
 
     <section class="faqs-section">
       <div class="title-faqs">

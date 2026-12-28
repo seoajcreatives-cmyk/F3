@@ -1,0 +1,188 @@
+---
+import GoogleMap from './GoogleMap.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  base?: string;
+}
+
+const {
+  base = import.meta.env.BASE_URL.replace(/\/?$/, '/'),
+} = Astro.props;
+---
+
+<section class="service-map-section">
+  <div class="service-map-container">
+    <div class="service-map-info">
+      <span class="service-map-eyebrow">Direct Local Presence</span>
+      <h2>Serving Central Islip, NY (ZIP 11722) &amp; Long Island</h2>
+      <p>
+        Headquartered at <strong>290 Earle St, Central Islip, NY 11722</strong>, F3 Construction Corp provides dependable, prompt, and top-rated residential and commercial services across Long Island:
+      </p>
+      <div class="service-map-counties">
+        <span class="county-pill">
+          <Icon name="location-dot" />
+          <span>Nassau County</span>
+        </span>
+        <span class="county-pill">
+          <Icon name="location-dot" />
+          <span>Suffolk County</span>
+        </span>
+      </div>
+      <div class="service-map-actions">
+        <a href={base + 'contact/'} class="service-map-cta">
+          <Icon name="phone" />
+          <span>Inquire About Your Location</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="service-map-embed">
+      <GoogleMap />
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-map-section {
+    background-color: #f8f9fa;
+    padding: 4.5rem 10%;
+  }
+
+  .service-map-container {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .service-map-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .service-map-eyebrow {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--red, #e31e24);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .service-map-info h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1c1c1c;
+    margin: 0;
+  }
+
+  .service-map-info p {
+    font-size: clamp(0.95rem, 1vw, 1.05rem);
+    line-height: 1.65;
+    color: #444444;
+    margin: 0;
+  }
+
+  .service-map-info p strong {
+    color: #1c1c1c;
+  }
+
+  .service-map-counties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .county-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: rgba(227, 30, 36, 0.09);
+    color: #b91c1c;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .county-pill :global(svg) {
+    width: 14px;
+    height: 14px;
+    color: var(--red, #e31e24);
+    flex-shrink: 0;
+  }
+
+  .service-map-actions {
+    margin-top: 6px;
+  }
+
+  .service-map-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background-color: var(--red, #e31e24);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(227, 30, 36, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .service-map-cta:hover {
+    background-color: #c4181e;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227, 30, 36, 0.32);
+  }
+
+  .service-map-cta :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .service-map-embed {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    background-color: #ffffff;
+  }
+
+  .service-map-embed :global(.map-lazy-wrapper) {
+    height: 360px;
+    border-radius: 16px;
+  }
+
+  @media (max-width: 996px) {
+    .service-map-section {
+      padding: 3rem 6%;
+    }
+
+    .service-map-container {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .service-map-info {
+      align-items: center;
+      text-align: center;
+    }
+
+    .service-map-counties {
+      justify-content: center;
+    }
+
+    .service-map-embed :global(.map-lazy-wrapper) {
+      height: 300px;
+    }
+  }
+</style>
