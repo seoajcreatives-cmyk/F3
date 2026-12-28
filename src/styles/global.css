@@ -535,8 +535,13 @@
 .info-services-section p {
   font-size: 1vw;
   text-align: center;
-  text-wrap: balance;
+  text-wrap: wrap;
   line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.info-services-section p:last-child {
+  margin-bottom: 0;
 }
 
 .info-services-section p strong {
@@ -758,6 +763,14 @@
   align-items: center;
   gap: 100px;
   grid-template-columns: repeat(2, 1fr);
+}
+
+.services-section .services-container .service-item .service-text p {
+  margin-bottom: 1rem;
+}
+
+.services-section .services-container .service-item .service-text p:last-child {
+  margin-bottom: 0;
 }
 
 .services-section .services-container .service-item .service-text h2,

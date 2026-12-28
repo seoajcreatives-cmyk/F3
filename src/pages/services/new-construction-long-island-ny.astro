@@ -2,7 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import Reviews from '@components/Reviews.astro';
-import GoogleMap from '@components/GoogleMap.astro';
+import ServiceMapSection from '@components/ServiceMapSection.astro';
 import Icon from '@components/Icon.astro';
 import { Image } from 'astro:assets';
 import heroImage from '../../../public/media/webp/jpg/banner-siding.webp';
@@ -245,12 +245,12 @@ const breadcrumbSchema = {
           <div class="service-text">
             <h2>Why Choose F3 Construction for New Construction in Central Islip?</h2>
             <p>With over 20 years of experience, F3 Construction is a trusted choice in Long Island for new construction and property additions. We are fully licensed and insured, we communicate clearly at every stage, and we stand behind the quality of our work. Our dedication to integrity, quality and customer satisfaction means every project is completed with absolute precision.</p>
+            <p>Already own a home? Explore our home additions and framing services for projects that expand what you have.</p>
           </div>
           <div class="service-media right">
             <Image src={teamImage} alt="Worker on a ladder next to the exterior of a house" width={1920} height={1277} loading="lazy" />
           </div>
         </div>
-        <p>Already own a home? Explore our home additions and framing services for projects that expand what you have.</p>
       </div>
     </section>
 
@@ -260,23 +260,7 @@ const breadcrumbSchema = {
       <Reviews />
     </section>
 
-    <section class="info-services-section" style="padding-block-end: 0">
-      <h2>Where We Work</h2>
-      <p style="margin-block-end: 0">From our base in Central Islip, we serve homeowners and builders across Long Island, NY.</p>
-    </section>
-
-    <section class="find-us-section" style="padding-block-start: 0">
-      <div class="box-map">
-        <div class="info-map">
-          <h2>How to Find Us</h2>
-          <p>{consultation}</p>
-          <p><a href={mapsUrl}>📍 View on Google Maps</a></p>
-          <p>{consultation}</p>
-          <a href={base + 'contact/'}>Contact Us Now</a>
-        </div>
-        <GoogleMap />
-      </div>
-    </section>
+    <ServiceMapSection base={base} />
 
     <section class="faqs-section">
       <div class="title-faqs">

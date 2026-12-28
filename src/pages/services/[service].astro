@@ -3,7 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import Reviews from '@components/Reviews.astro';
 import { Image } from 'astro:assets';
-import GoogleMap from '@components/GoogleMap.astro';
+import ServiceMapSection from '@components/ServiceMapSection.astro';
 import Icon from '@components/Icon.astro';
 import servicesData from '../../data/services.json';
 import '../../styles/internal-services.css';
@@ -479,20 +479,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     </section>
 
     <!-- Sección Ubicación & Mapa Google Maps -->
-    {service.mapText && (
-      <section class="find-us-section">
-        <div class="box-map">
-          <div class="info-map">
-            <h2>How to Find Us</h2>
-            <p set:html={service.mapText}></p>
-            <p><i class="fa-solid fa-location-dot"><Icon name="location-dot" /></i> View on Google Maps <i class="fa-solid fa-arrow-right"><Icon name="arrow-right" /></i></p>
-            {service.mapSubtext && <p set:html={service.mapSubtext}></p>}
-            {service.mapCtaText && <a href={base + "contact/"}>{service.mapCtaText}</a>}
-          </div>
-          <GoogleMap />
-        </div>
-      </section>
-    )}
+    <ServiceMapSection base={base} />
 
     <!-- FAQs del Servicio -->
     {service.faqs && service.faqs.length > 0 && (
