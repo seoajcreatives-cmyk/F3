@@ -1273,6 +1273,18 @@
       }
     ],
     "reviewsSubheading": "Hear from satisfied Long Island homeowners about their siding projects with F3 Construction:",
+    "costFactors": {
+      "title": "What Affects the Cost of New Siding?",
+      "intro": "The price of a siding project depends on your home. These are the main factors:",
+      "items": [
+        { "label": "Material:", "text": "vinyl, fiber cement, wood or aluminum." },
+        { "label": "Wall area:", "text": "the size of your home, accounting for windows and doors." },
+        { "label": "Complexity:", "text": "the shape of your walls and the details of the installation." }
+      ],
+      "closingPrefix": "Tell us about your home. ",
+      "ctaText": "Request your free quote",
+      "closingSuffix": "."
+    },
     "infoCtaText": "Free Quote Service",
     "whyCtaText": "Free Quote Service",
     "mapCtaText": ""
