@@ -454,6 +454,23 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       </section>
     )}
 
+    {service.costFactors && (
+      <section class="what-is-section">
+        <div class="title-section">
+          <h2>{service.costFactors.title}</h2>
+        </div>
+        <div class="text-section">
+          <p>{service.costFactors.intro}</p>
+          <ul>
+            {service.costFactors.items.map((item) => (
+              <li><strong>{item.label}</strong> {item.text}</li>
+            ))}
+          </ul>
+          <p>{service.costFactors.closingPrefix}<a href={base + "contact/"}>{service.costFactors.ctaText}</a>{service.costFactors.closingSuffix}</p>
+        </div>
+      </section>
+    )}
+
     <!-- Testimonios Reutilizables de Astro -->
     <section class="testimonial-section">
       <h2>Testimonials</h2>
