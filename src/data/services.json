@@ -1186,6 +1186,19 @@
     "considerTitle": "When Should You Consider Window Replacement?",
     "optionsTitle": "Popular Windows Residential Options",
     "reviewsSubheading": "Hear what Long Island homeowners say about their window upgrades with F3 Construction:",
+    "costFactors": {
+      "title": "What Affects the Cost of Window Replacement?",
+      "intro": "The price of a window project depends on what you choose and on your home. These are the main factors:",
+      "items": [
+        { "label": "Number of windows:", "text": "how many you are replacing." },
+        { "label": "Size:", "text": "standard or custom dimensions." },
+        { "label": "Material:", "text": "the frame and glass options you select." },
+        { "label": "Installation:", "text": "the complexity of the work at each opening." }
+      ],
+      "closingPrefix": "We start by measuring your windows. ",
+      "ctaText": "Request your free estimate",
+      "closingSuffix": "."
+    },
     "infoCtaText": "Free Quote Service",
     "whyCtaText": "Free Quote Service",
     "mapCtaText": "Free Quote Service"
