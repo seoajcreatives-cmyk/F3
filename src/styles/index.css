@@ -125,17 +125,36 @@
   z-index: 0;
 }
 
+.home-services-carousel-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .home-services-grid {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 12px 4px;
+  flex: 1;
+}
+
+.home-services-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .home-service-card {
+  flex: 0 0 calc((100% - 72px) / 4);
+  scroll-snap-align: start;
   background: #ffffff;
   border: 1px solid #ececec;
   border-radius: 6px;
@@ -143,6 +162,31 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.home-services-arrow {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: var(--red);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.home-services-arrow:hover {
+  background: #1c1c1c;
+  color: #ffffff;
+  transform: scale(1.06);
 }
 
 .home-service-card h3 {
@@ -198,26 +242,35 @@
 }
 
 @media (max-width: 1100px) {
-  .home-services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .home-service-card {
+    flex: 0 0 calc((100% - 24px) / 2);
   }
 }
 
 @media (max-width: 640px) {
   .home-services-showcase {
-    padding: 3rem 6% 1.5rem;
+    padding: 3rem 4% 1.5rem;
   }
 
-  .home-services-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .home-services-carousel-wrap {
+    gap: 8px;
+  }
+
+  .home-service-card {
+    flex: 0 0 100%;
+  }
+
+  .home-services-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
   }
 
   .home-services-band::before {
-    left: -6.5%;
-    right: -6.5%;
-    top: 4%;
-    bottom: 4%;
+    left: -4.5%;
+    right: -4.5%;
+    top: 18%;
+    bottom: 18%;
   }
 }
 

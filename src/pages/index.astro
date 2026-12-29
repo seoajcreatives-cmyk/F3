@@ -380,23 +380,27 @@ const homeServices = [
       <div class="home-services-showcase">
         <h2 class="home-services-title">SERVICES</h2>
         <div class="home-services-band">
-          <div class="home-services-grid">
-            {homeServices.map((item) => (
-              <article class="home-service-card">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div class="home-service-media">
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    width={480}
-                    height={300}
-                    loading="lazy"
-                  />
-                </div>
-                <a href={item.href} class="home-service-btn">{item.cta}</a>
-              </article>
-            ))}
+          <div class="home-services-carousel-wrap">
+            <button type="button" class="home-services-arrow prev" aria-label="Previous services">‹</button>
+            <div class="home-services-grid" id="homeServicesCarousel">
+              {homeServices.map((item) => (
+                <article class="home-service-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div class="home-service-media">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      width={480}
+                      height={300}
+                      loading="lazy"
+                    />
+                  </div>
+                  <a href={item.href} class="home-service-btn">{item.cta}</a>
+                </article>
+              ))}
+            </div>
+            <button type="button" class="home-services-arrow next" aria-label="Next services">›</button>
           </div>
         </div>
       </div>
@@ -621,8 +625,46 @@ const homeServices = [
   </section>
 </BaseLayout>
 
-<!-- Scripts lógicos de efectos de círculo de seguimiento -->
+<!-- Scripts lógicos de carrusel de servicios y efecto de círculo de seguimiento -->
 <script>
+  const track = document.getElementById('homeServicesCarousel');
+  const prevBtn = document.querySelector('.home-services-arrow.prev');
+  const nextBtn = document.querySelector('.home-services-arrow.next');
+
+  if (track) {
+    const getStep = () => {
+      const card = track.querySelector('.home-service-card') as HTMLElement | null;
+      return card ? card.offsetWidth + 24 : 340;
+    };
+
+    const scrollNext = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 4) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      }
+    };
+
+    const scrollPrev = () => {
+      if (track.scrollLeft <= 4) {
+        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      }
+    };
+
+    prevBtn?.addEventListener('click', scrollPrev);
+    nextBtn?.addEventListener('click', scrollNext);
+
+    let autoTimer = setInterval(scrollNext, 4000);
+    track.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    track.addEventListener('mouseleave', () => {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(scrollNext, 4000);
+    });
+  }
+
   const circle = document.querySelector(".circle") as HTMLElement;
   const container = document.querySelector(".box-text") as HTMLElement;
 
