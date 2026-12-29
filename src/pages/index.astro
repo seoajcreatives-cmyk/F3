@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Blogs from '@components/Blogs.astro';
 import Reviews from '@components/Reviews.astro';
 import GoogleMap from '@components/GoogleMap.astro';
@@ -15,20 +15,160 @@ import certifiedWolfImg from '../../public/media/png/certified wolf pro_f3 const
 import trexRainImg from '../../public/media/png/trex_rain_escape_certified_olman_flores_f3-.png';
 import cerrebelColorImg from '../../public/media/png/Logo-cerrebel-color.png';
 
-// Importar imágenes móviles para optimizar de forma no bloqueante como fondos
+// Importar imágenes para tarjetas de servicios en la home
+import kitchenSlideMobile from '../../public/media/webp/mobile/kitchen-slide.webp';
 import deckSlideMobile from '../../public/media/webp/mobile/deck-slide.webp';
+import moldingsSlideMobile from '../../public/media/webp/mobile/moldings-slide.webp';
+import porticoSlideMobile from '../../public/media/webp/mobile/portico-slide.webp';
+import tilesSlideMobile from '../../public/media/webp/mobile/tiles-slide.webp';
+import sidingSlideMobile from '../../public/media/webp/mobile/siding-slide.webp';
+import bathroomSlideMobile from '../../public/media/webp/mobile/bathroom.webp';
+import masonrySlideMobile from '../../public/media/webp/mobile/masonry.webp';
+import trimSlideMobile from '../../public/media/webp/mobile/trim.webp';
+import windowsSlideMobile from '../../public/media/webp/mobile/windows.webp';
+import doorsSlideMobile from '../../public/media/webp/mobile/doors.webp';
+import paintingSlideMobile from '../../public/media/webp/mobile/painting.webp';
+import powerWashSlideMobile from '../../public/media/webp/mobile/power-wash.webp';
+import basementSlideImg from '../../public/media/webp/jpg/basement.webp';
 import patioMobileImg from '../../public/media/webp/mobile/banner-patio-contractor.jpg';
 import garageMobileImg from '../../public/media/jpg/garage-attached-house.jpg';
-
-const optimizedDeck = await getImage({ src: deckSlideMobile, width: 280, height: 400, format: 'webp', quality: 60 });
-const optimizedPatio = await getImage({ src: patioMobileImg, width: 280, height: 400, format: 'webp', quality: 60 });
-const optimizedGarage = await getImage({ src: garageMobileImg, width: 280, height: 400, format: 'webp', quality: 60 });
 
 // Importación de estilos específicos de la página
 import '../styles/index.css';
 import '../styles/review.css';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+
+const homeServices = [
+  {
+    title: 'KITCHENS',
+    description: 'Designing and creating the perfect kitchen can be a real headache without professional help. However, with our specialized design team you get the professional knowledge and insight to help simplify the process.',
+    image: kitchenSlideMobile,
+    alt: 'Custom kitchen remodeling in Long Island, NY',
+    href: `${base}services/kitchen-remodeling-long-island-ny/`,
+    cta: 'View Kitchens',
+  },
+  {
+    title: 'DECKS',
+    description: 'At F3 Construction Corp we are skilled at working with high quality materials and can design, repair and construct a beautiful deck for your home.',
+    image: deckSlideMobile,
+    alt: 'Custom deck construction in Long Island, NY',
+    href: `${base}services/deck-builders-long-island-ny/`,
+    cta: 'View Decks',
+  },
+  {
+    title: 'MOLDINGS',
+    description: 'To add both value and style to your home, consider the installation of molding.',
+    image: moldingsSlideMobile,
+    alt: 'Crown molding installation in Long Island, NY',
+    href: `${base}services/crown-molding-long-island-ny/`,
+    cta: 'View Moldings',
+  },
+  {
+    title: 'PORTICO',
+    description: 'The addition of a portico to your front entrance sets your home apart from the rest. A covered porch serves many functions, both practical and aesthetic.',
+    image: porticoSlideMobile,
+    alt: 'Front portico construction in Long Island, NY',
+    href: `${base}services/portico-contractor-long-island-ny/`,
+    cta: 'View Portico',
+  },
+  {
+    title: 'TILES',
+    description: 'Our professional team works with tiling on walls, floors, stairs and patterns, doing repair and renovation work on tiling. We use the best quality products to provide you great results.',
+    image: tilesSlideMobile,
+    alt: 'Tile installation service in Long Island, NY',
+    href: `${base}services/tile-installation-service-long-island-ny/`,
+    cta: 'View Tiles Installation',
+  },
+  {
+    title: 'SIDING',
+    description: 'Our installers are manufacturer trained and certified to install a wide variety of siding and siding applications.',
+    image: sidingSlideMobile,
+    alt: 'Vinyl siding installation in Long Island, NY',
+    href: `${base}services/siding-installation-long-island-ny/`,
+    cta: 'View Siding',
+  },
+  {
+    title: 'BATHROOM',
+    description: 'Our professional team with tiling work on walls, floors, stairs and patterns, doing repair and renovation work on tiling.',
+    image: bathroomSlideMobile,
+    alt: 'Bathroom renovation in Long Island, NY',
+    href: `${base}services/bathroom-renovation-long-island-ny/`,
+    cta: 'View Bathroom',
+  },
+  {
+    title: 'MASONRY',
+    description: 'We provide structural and decorative masonry services for a wide range of home construction and remodeling services.',
+    image: masonrySlideMobile,
+    alt: 'Masonry contractors in Long Island, NY',
+    href: `${base}services/masonry-contractors-long-island-ny/`,
+    cta: 'View Masonry',
+  },
+  {
+    title: 'CARPENTRY',
+    description: 'Our F3 Construction Corp team offers quality trim services and custom molding packages.',
+    image: trimSlideMobile,
+    alt: 'Trim carpentry services in Long Island, NY',
+    href: `${base}services/trim-carpentry-services-long-island-ny/`,
+    cta: 'View Trim Carpentry',
+  },
+  {
+    title: 'WINDOWS',
+    description: 'Our team will manage every step of your windows replacement project, offering suggestions on the best color and window style that complements your home.',
+    image: windowsSlideMobile,
+    alt: 'Replacement windows in Long Island, NY',
+    href: `${base}services/replacement-windows-long-island-ny/`,
+    cta: 'View Windows',
+  },
+  {
+    title: 'DOORS',
+    description: 'At some point, every home needs to have its doors replaced due to damage from weather or age.',
+    image: doorsSlideMobile,
+    alt: 'Door installation in Long Island, NY',
+    href: `${base}services/door-installation-long-island-ny/`,
+    cta: 'View Doors',
+  },
+  {
+    title: 'PAINTING',
+    description: 'Hiring a professional team for painting services is critically important for lasting curb appeal and interior finish.',
+    image: paintingSlideMobile,
+    alt: 'House painting services in Long Island, NY',
+    href: `${base}services/house-painting-long-island-ny/`,
+    cta: 'View Painting',
+  },
+  {
+    title: 'POWER WASH',
+    description: 'Construction and remodeling jobs often result in dirty structures and equipment, so it’s important to have access to a professional power washing service.',
+    image: powerWashSlideMobile,
+    alt: 'Power washing services in Long Island, NY',
+    href: `${base}services/power-washing-long-island-ny/`,
+    cta: 'View Power Wash',
+  },
+  {
+    title: 'BASEMENT',
+    description: 'Enhance your home’s value and usability with expert basement solutions. From waterproofing to full remodels, we turn underused basements into functional, stylish spaces.',
+    image: basementSlideImg,
+    alt: 'Basement remodeling in Long Island, NY',
+    href: `${base}services/basement-solutions-long-island-ny/`,
+    cta: 'View Basement',
+  },
+  {
+    title: 'PATIO',
+    description: 'Our experienced patio contractors Long Island deliver custom solutions—whether you need paver patio installation Long Island or pool and patio contractors.',
+    image: patioMobileImg,
+    alt: 'Patio contractor in Long Island, NY',
+    href: `${base}services/patio-contractor-long-island-ny/`,
+    cta: 'View Patio',
+  },
+  {
+    title: 'GARAGE BUILDER',
+    description: 'Enhance your property with expert garage builders in Long Island, NY. Durable solutions, custom design, and vehicle protection.',
+    image: garageMobileImg,
+    alt: 'Garage builder in Long Island, NY',
+    href: `${base}services/garage-builder-long-island-ny/`,
+    cta: 'View Garage',
+  },
+];
 ---
 
 <BaseLayout 
@@ -237,172 +377,26 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   <!-- Sección de Servicios -->
   <section class="services-section">
     <div class="services-container">
-      <div class="services_section">
-        <div class="services_box">
-          <div class="title_box">
-            <h2 class="services-desktop">SERVICES</h2>
-            <h2 class="services-mobile">SERVICES</h2>
-          </div>
-          <div class="carousel_box">
-            <div class="card_box">
-              <div class="info_box">
-                <h3>KITCHENS</h3>
-                <div class="hover_info">
-                  <p>Designing and creating the perfect kitchen can be a real headache without professional help. However, with our specialized design team you get the professional knowledge and insight to help simplify the process.</p>
-                  <a href={base + "services/kitchen-remodeling-long-island-ny/"}>View Kitchens</a>
+      <div class="home-services-showcase">
+        <h2 class="home-services-title">SERVICES</h2>
+        <div class="home-services-band">
+          <div class="home-services-grid">
+            {homeServices.map((item) => (
+              <article class="home-service-card">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <div class="home-service-media">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={480}
+                    height={300}
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            </div>
-            
-            <div class="card_box">
-              <div class="info_box decks" style={`background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${optimizedDeck.src});`}>
-                <h3>DECKS</h3>
-                <div class="hover_info">
-                  <p>At F3 Construction Corp we are skilled at working with high quality materials and can design, repair and construct a beautiful deck for your home.</p>
-                  <a href={base + "services/deck-builders-long-island-ny/"}>View Decks</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box moldings">
-                <h3>MOLDINGS</h3>
-                <div class="hover_info">
-                  <p>To add both value and style to your home, consider the installation of molding.</p>
-                  <a href={base + "services/crown-molding-long-island-ny/"}>View Moldings</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box portico">
-                <h3>PORTICO</h3>
-                <div class="hover_info">
-                  <p>The addition of a portico to your front entrance sets your home apart from the rest. A covered porch serves many functions, both practical and aesthetic.</p>
-                  <a href={base + "services/portico-contractor-long-island-ny/"}>View Portico</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box tiles">
-                <h3>TILES</h3>
-                <div class="hover_info">
-                  <p>Our professional team works with tiling on walls, floors, stairs and patterns, doing repair and renovation work on tiling. We use the best quality products to provide you great results.</p>
-                  <a href={base + "services/tile-installation-service-long-island-ny/"}>View Tiles Installation</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box siding">
-                <h3>SIDING</h3>
-                <div class="hover_info">
-                  <p>Our installers are manufacturer trained and certified to install a wide variety of siding and siding applications.</p>
-                  <a href={base + "services/siding-installation-long-island-ny/"}>View Siding</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box bathroom">
-                <h3>BATHROOM</h3>
-                <div class="hover_info">
-                  <p>Our professional team with tiling work on walls, floors, stairs and patterns, doing repair and renovation work on tiling.</p>
-                  <a href={base + "services/bathroom-renovation-long-island-ny/"}>View Bathroom</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box mansory">
-                <h3>MANSORY</h3>
-                <div class="hover_info">
-                  <p>We provide structural and decorative masonry services for a wide range of home construction and remodeling services</p>
-                  <a href={base + "services/masonry-contractors-long-island-ny/"}>View Masonry</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box trim">
-                <h3>CARPENTRY</h3>
-                <div class="hover_info">
-                  <p>Our F3 Construction Corp team offers quality trim services. From molding packages</p>
-                  <a href={base + "services/trim-carpentry-services-long-island-ny/"}>View Trim Carpentry</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box windows">
-                <h3>WINDOWS</h3>
-                <div class="hover_info">
-                  <p>Our team will manage every step of your windows replacement project, offering suggestions on the best color and window style that complements your home</p>
-                  <a href={base + "services/replacement-windows-long-island-ny/"}>View Windows</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box doors">
-                <h3>DOORS</h3>
-                <div class="hover_info">
-                  <p>At some point, every home needs to have its doors. This may be due to damage from weather or age</p>
-                  <a href={base + "services/door-installation-long-island-ny/"}>View Doors</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box painting">
-                <h3>PAINTING</h3>
-                <div class="hover_info">
-                  <p>Hiring a professional team for painting services is critically important</p>
-                  <a href={base + "services/house-painting-long-island-ny/"}>View Painting</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box power">
-                <h3>POWER WASH</h3>
-                <div class="hover_info">
-                  <p>Construction and remodeling jobs often result in dirty structures and equipment, so it’s important to have access to a professional power washing service</p>
-                  <a href={base + "services/power-washing-long-island-ny/"}>View Power Wash</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box basement">
-                <h3>BASEMENT</h3>
-                <div class="hover_info">
-                  <p>Enhance your home’s value and usability with expert basement solutions. From waterproofing to full remodels, we turn underused basements into functional, stylish spaces.</p>
-                  <a href={base + "services/basement-solutions-long-island-ny/"}>View Basement</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box patio" style={`background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${optimizedPatio.src});`}>
-                <h3>PATIO</h3>
-                <div class="hover_info">
-                  <p>Our experienced patio contractors Long Island deliver custom solutions—whether you need paver patio installation Long Island, pool and patio contractors.</p>
-                  <a href={base + "services/patio-contractor-long-island-ny/"}>View Patio</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="card_box">
-              <div class="info_box order" style={`background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${optimizedGarage.src});`}>
-                <h3>GARAGE BUILDER</h3>
-                <div class="hover_info">
-                  <p>Enhance your property with expert garage builders in Long Island, NY. Durable solutions, custom design, and vehicle protection.</p>
-                  <a href={base + "services/garage-builder-long-island-ny/"}>View Garage</a>
-                </div>
-              </div>
-            </div>
+                <a href={item.href} class="home-service-btn">{item.cta}</a>
+              </article>
+            ))}
           </div>
         </div>
       </div>
@@ -627,45 +621,16 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   </section>
 </BaseLayout>
 
-<!-- Scripts lógicos de efectos de carrusel y círculo de seguimiento -->
+<!-- Scripts lógicos de efectos de círculo de seguimiento -->
 <script>
-  // Autoscroll del carrusel de servicios
-  const carousel = document.querySelector('.carousel_box') as HTMLElement;
-  const scrollAmount = 350;
-  const stepTime = 3000;
+  const circle = document.querySelector(".circle") as HTMLElement;
+  const container = document.querySelector(".box-text") as HTMLElement;
 
-  function autoScroll() {
-    if (!carousel) return;
-    if (carousel.scrollLeft + carousel.offsetWidth >= carousel.scrollWidth) {
-      carousel.scrollTo({
-        left: 0,
-        behavior: 'smooth'
-      });
-    } else {
-      carousel.scrollBy({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  }
-
-  if (carousel) {
-    let scrollInterval = setInterval(autoScroll, stepTime);
-
-    carousel.addEventListener('mouseenter', () => clearInterval(scrollInterval));
-    carousel.addEventListener('mouseleave', () => scrollInterval = setInterval(autoScroll, stepTime));
-
-    // Efecto de seguimiento del ratón del círculo en la sección services
-    const circle = document.querySelector(".circle") as HTMLElement;
-    const container = document.querySelector(".box-text") as HTMLElement;
-
-    if (container && circle) {
-      container.addEventListener("mousemove", (a: MouseEvent) => {
-        const rect = container.getBoundingClientRect();
-        // Calculamos la posición relativa al contenedor para que funcione bien con scroll
-        circle.style.top = (a.clientY - rect.top) + "px";
-        circle.style.left = (a.clientX - rect.left) + "px";
-      });
-    }
+  if (container && circle) {
+    container.addEventListener("mousemove", (a: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      circle.style.top = (a.clientY - rect.top) + "px";
+      circle.style.left = (a.clientX - rect.left) + "px";
+    });
   }
 </script>

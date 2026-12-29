@@ -95,6 +95,132 @@
   background-size: cover;
 }
 
+/* Home Services Grid (visible en escritorio y móvil para usuarios y Googlebot) */
+.home-services-showcase {
+  padding: 4rem 5% 2rem;
+}
+
+.home-services-title {
+  text-align: center;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 800;
+  color: var(--red);
+  letter-spacing: 0.04em;
+  margin: 0 0 2.5rem;
+}
+
+.home-services-band {
+  position: relative;
+  padding: 1rem 0;
+}
+
+.home-services-band::before {
+  content: "";
+  position: absolute;
+  left: -5.5%;
+  right: -5.5%;
+  top: 22%;
+  bottom: 22%;
+  background: var(--red);
+  z-index: 0;
+}
+
+.home-services-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.home-service-card {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 6px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.home-service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1c1c1c;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  letter-spacing: 0.02em;
+}
+
+.home-service-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #444444;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+.home-service-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  background-color: #f3f3f3;
+}
+
+.home-service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-service-btn {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 10px 20px;
+  background-color: rgba(227, 30, 36, 0.1);
+  border: 1.5px solid var(--red);
+  color: #1c1c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-service-btn:hover {
+  background-color: var(--red);
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .home-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-services-showcase {
+    padding: 3rem 6% 1.5rem;
+  }
+
+  .home-services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-services-band::before {
+    left: -6.5%;
+    right: -6.5%;
+    top: 4%;
+    bottom: 4%;
+  }
+}
+
 .services_section {
   display: flex;
   transform: translateY(-10%);
