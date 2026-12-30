@@ -256,8 +256,16 @@
     gap: 8px;
   }
 
+  .home-services-grid {
+    align-items: center;
+  }
+
   .home-service-card {
     flex: 0 0 100%;
+  }
+
+  .home-service-card p {
+    flex-grow: 0;
   }
 
   .home-services-arrow {
