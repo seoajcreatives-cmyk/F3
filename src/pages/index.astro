@@ -627,43 +627,84 @@ const homeServices = [
 
 <!-- Scripts lógicos de carrusel de servicios y efecto de círculo de seguimiento -->
 <script>
-  const track = document.getElementById('homeServicesCarousel');
-  const prevBtn = document.querySelector('.home-services-arrow.prev');
-  const nextBtn = document.querySelector('.home-services-arrow.next');
+  const initHomeServicesCarousel = () => {
+    const track = document.getElementById('homeServicesCarousel');
+    const prevBtn = document.querySelector('.home-services-arrow.prev');
+    const nextBtn = document.querySelector('.home-services-arrow.next');
 
-  if (track) {
+    if (!track || track.dataset.carouselInit === '1') return;
+    track.dataset.carouselInit = '1';
+
+    const STEP_MS = 3000;
+    let autoTimer: ReturnType<typeof setInterval> | null = null;
+
     const getStep = () => {
       const card = track.querySelector('.home-service-card') as HTMLElement | null;
-      return card ? card.offsetWidth + 24 : 340;
+      if (!card) return 340;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '24') || 24;
+      return card.getBoundingClientRect().width + gap;
     };
 
     const scrollNext = () => {
+      const step = getStep();
       const maxScroll = track.scrollWidth - track.clientWidth;
-      if (track.scrollLeft >= maxScroll - 4) {
+      if (maxScroll <= 0) return;
+
+      if (track.scrollLeft >= maxScroll - 8) {
         track.scrollTo({ left: 0, behavior: 'smooth' });
       } else {
-        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+        const nextLeft = Math.min(maxScroll, track.scrollLeft + step);
+        track.scrollTo({ left: nextLeft, behavior: 'smooth' });
       }
     };
 
     const scrollPrev = () => {
-      if (track.scrollLeft <= 4) {
-        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      const step = getStep();
+      if (track.scrollLeft <= 8) {
+        track.scrollTo({ left: track.scrollWidth - track.clientWidth, behavior: 'smooth' });
       } else {
-        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        const prevLeft = Math.max(0, track.scrollLeft - step);
+        track.scrollTo({ left: prevLeft, behavior: 'smooth' });
       }
     };
 
-    prevBtn?.addEventListener('click', scrollPrev);
-    nextBtn?.addEventListener('click', scrollNext);
+    const startAuto = () => {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(scrollNext, STEP_MS);
+    };
 
-    let autoTimer = setInterval(scrollNext, 4000);
-    track.addEventListener('mouseenter', () => clearInterval(autoTimer));
-    track.addEventListener('mouseleave', () => {
-      clearInterval(autoTimer);
-      autoTimer = setInterval(scrollNext, 4000);
+    const stopAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      scrollPrev();
+      startAuto();
     });
+
+    nextBtn?.addEventListener('click', () => {
+      scrollNext();
+      startAuto();
+    });
+
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+    track.addEventListener('touchstart', stopAuto, { passive: true });
+    track.addEventListener('touchend', startAuto, { passive: true });
+
+    startAuto();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomeServicesCarousel);
+  } else {
+    initHomeServicesCarousel();
   }
+  document.addEventListener('astro:page-load', initHomeServicesCarousel);
 
   const circle = document.querySelector(".circle") as HTMLElement;
   const container = document.querySelector(".box-text") as HTMLElement;
