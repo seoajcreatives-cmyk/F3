@@ -399,6 +399,16 @@
     font-weight: normal;
 }
 
+.info-services-section.longtail-info-section {
+    padding-top: 2.5rem;
+    padding-bottom: 0;
+}
+
+.info-services-section.longtail-info-section + .services-section {
+    padding-top: 1.25rem;
+    margin-top: 0;
+}
+
 .text-section ul {
     list-style-position: inside;
 }
