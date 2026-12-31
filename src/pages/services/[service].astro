@@ -413,7 +413,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     </section>
 
     {service.longtailSection && (
-      <section class="info-services-section">
+      <section class="info-services-section longtail-info-section">
         <h2>{service.longtailSection.title}</h2>
         <p set:html={service.longtailSection.text}></p>
       </section>
